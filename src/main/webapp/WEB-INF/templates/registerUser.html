@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SpaceRoom register user</title>
+<link rel="stylesheet" th:href="@{/resources/css/bootstrap.css}">
+</head>
+<body>
+	<div class="container vh-100 align-content-center">
+		<div class="row text-center">
+			<h1>Sign Up</h1>
+		</div>
+   <form th:action="@{saveUser}" th:object="${user}" method="post"
+			class="row flex-column  align-items-center">
+			<div class="col">
+				<div class="mb-3">
+					<label for="inputName" class="form-label">Enter your name</label> <input
+						type="text" class="form-control" id="inputName" th:field="*{name}">
+				</div>
+				<div
+					th:classappend="${#fields.hasErrors('name')} ? 'alert alert-danger' : 'bg-light'">
+					<span role="alert" th:if="${#fields.hasErrors('name')}"
+						th:errors="*{name}"></span>
+				</div>
+				<div class="mb-3">
+					<label for="inputlastName" class="form-label">Enter your
+						last name</label> <input type="text" class="form-control"
+						id="inputlastName" th:field="*{lastName}">
+				</div>
+				<div
+					th:classappend="${#fields.hasErrors('*{lastName}')} ? 'alert alert-danger' : 'bg-light'">
+					<span role="alert" th:if="${#fields.hasErrors('*{lastName}')}"
+						th:errors="*{lastName}"></span>
+				</div>
+				<div class="mb-3">
+					<label for="inputEmail" class="form-label">Enter your email</label>
+					<input type="email" class="form-control" id="inputEmail"
+						th:field="*{email}">
+				</div>
+				<div
+					th:classappend="${#fields.hasErrors('email')} ? 'alert alert-danger' : 'bg-light'">
+					<span role="alert" th:if="${#fields.hasErrors('email')}"
+						th:errors="*{email}"></span>
+				</div>
+				<label for="inputPassword" class="form-label">Enter your
+					password</label> <input type="password" class="form-control"
+					id="inputPassword" th:field="*{password}">
+			</div>
+			<div
+				th:classappend="${#fields.hasErrors('password')} ? 'alert alert-danger' : 'bg-light'">
+				<span role="alert" th:if="${#fields.hasErrors('password')}"
+					th:errors="*{password}"></span>
+			</div>
+			<div class="mb-3">
+				<label for="inputBornDate" class="form-label">Enter your
+					date of birth</label> <input type="date" class="form-control"
+					id="inputBornDate" th:field="*{bornDate}">
+			</div>
+			<div
+				th:classappend="${#fields.hasErrors('bornDate')} ? 'alert alert-danger' : 'bg-light'">
+				<span role="alert" th:if="${#fields.hasErrors('bornDate')}"
+					th:errors="*{bornDate}"></span>
+			</div>
+			<div class="mb-3">
+				<label for="inputNationality" class="form-label">Enter your
+					nationality</label> <select th:field="*{nationality}">
+					<option id="inputNationality" th:each="n : ${allNationalities}"
+						th:value="${n}" th:text="${n.label}">Nationality</option>
+				</select>
+			</div>
+			<div
+				th:classappend="${#fields.hasErrors('nationality')} ? 'alert alert-danger' : 'bg-light'">
+				<span role="alert" th:if="${#fields.hasErrors('nationality')}"
+					th:errors="*{nationality}"></span>
+			</div>
+			
+			<div class="col-auto">
+				<input type="submit" class="btn btn-primary mb-3"
+					value="Confirm register" /> <a th:href="@{/}"
+					class="btn btn-secondary mb-3">Return</a>
+			</div>
+			  </form>
+	   </div>
+	   
+	 
+
+</body>
+</html>
